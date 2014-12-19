@@ -4,7 +4,7 @@ In addition to the standard data captured by most loggers like timestamp and sev
 * **What?** Affected system or component
 * **Where?** IP address of attacker
 
-Adding this extra data to log events is done through the use of Mapped Diagnostic Contexts (MDCs). MDCs allow developers to place information into a separate data structure that is maintained on a per-thread basis. This diagnostic information can be subsequently retrieved by certain logging components, such as filters and layouts. For more information about MDCs, please see the [Logback Manual|http://logback.qos.ch/manual/mdc.html]. 
+Adding this extra data to log events is done through the use of Mapped Diagnostic Contexts (MDCs). MDCs allow developers to place information into a separate data structure that is maintained on a per-thread basis. This diagnostic information can be subsequently retrieved by certain logging components, such as filters and layouts. For more information about MDCs, please see the [Logback Manual](http://logback.qos.ch/manual/mdc.html). 
 
 The OWASP Logging API provides a J2EE Filter that places security-specific logging information in the diagnostic context for each request: 
 
