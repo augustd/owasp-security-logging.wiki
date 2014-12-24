@@ -45,3 +45,32 @@ Once the filter is in operation, each request is tagged with contextual informat
     <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
         <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %marker %logger{36} - %X{username}@%X{ipAddress} - %msg%n</pattern>
     </encoder> 
+
+###MDC Plugins###
+
+The MDC Filter can be customized to log different types of information with plugins. Plugins must conform to the org.owasp.security.logging.mdc.IPlugin interface: 
+
+    public interface IPlugin {
+
+        /**
+         * Initialize the plugin and load any required resources.
+         */
+        public void init(FilterConfig config);
+
+        /**
+         * Execute the plugin's action and place information into the diagnostic context.
+         * 
+         * @param request 
+         */
+        public void execute(HttpServletRequest request);
+    }
+
+The execute() method of each plugin is called for every filtered HTTP request and adds information to the diagnostic context. For example, the following execute() method adds the requestor's IP address to the diagnostic context, based on the X-FORWARDED-FOR header added by an intervening load balancer: 
+
+    public void execute(HttpServletRequest request) {
+        String ipAddress = request.getHeader("X-FORWARDED-FOR");
+        if (ipAddress == null) {
+            ipAddress = request.getRemoteAddr();
+        }
+        MDC.put(MDCFilter.IPADDRESS, ipAddress);
+    }
