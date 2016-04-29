@@ -15,12 +15,21 @@ Filters are added to <appender> definitions in the LOGBack configuration file (l
 
 The following appender represents a separate application log for security. It should only display security events. The SecurityMarkerFilter is used to only accept security events: 
 
+##### Logback: 
     <appender name="SECURITY_CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
         <filter class="org.owasp.security.logging.filter.SecurityMarkerFilter"/>
         <encoder>
             <pattern>%date [%thread] [%marker] %-5level - %message%n</pattern>
         </encoder>
     </appender>
+
+##### Log4J: 
+    <Console name="SecureConsole" target="SYSTEM_OUT">
+      <PatternLayout pattern="SECURITY %d{HH:mm:ss.SSS} %marker [%t] %-5level %logger{36} - %encode{%msg}%n"/>
+      <Filters>
+          <SecurityMarkerFilter />
+      </Filters>
+    </Console>
 
 This appender is only for events that have been marked as CONFIDENTIAL. It uses the generic MarkerFilter to look for log events that contain the CONFIDENTIAL Marker. If a match is found, the event is accepted into the log. Otherwise the event is dropped: 
 
