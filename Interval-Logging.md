@@ -42,3 +42,5 @@ While some of the information is readily available from operating system feature
 		
     // Update interval to every 3 seconds
     wd.start(3000);
+
+Of course, the number of open file handles is operating system property data and not specific to the virtual machine.  It's only provide as an example.  Better examples of properties would be, the number of users logged on to the application, active users vs sleeping users, application operations per second, application errors, etc.
