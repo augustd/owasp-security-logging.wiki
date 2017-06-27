@@ -4,7 +4,7 @@ Filters can be used to route different types of log events to different logs, or
 * **MarkerFilter** - Generic filter to include or exclude log statements based on Markers. 
 * **SecurityMarkerFilter** - Routes security log events to a separate log appender.
 
-Filters are added to <appender> definitions in the LOGBack configuration file (logback.xml). The following appender creates a regular application log. The application log should show application events and security events, but not classified events. The ExcludeClassifiedMarkerFilter is used to drop events marked with any of the information classification security markers: 
+Filters are added to `<appender>` definitions in the LOGBack configuration file (logback.xml). The following appender creates a regular application log. The application log should show application events and security events, but not classified events. The ExcludeClassifiedMarkerFilter is used to drop events marked with any of the information classification security markers: 
 
     <appender name="APP_CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
         <filter class="org.owasp.security.logging.filter.ExcludeClassifiedMarkerFilter"/>
