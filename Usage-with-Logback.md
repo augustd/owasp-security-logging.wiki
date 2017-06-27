@@ -1,6 +1,6 @@
 The OWASP Security Logging API is compatible with projects that use Logback. 
 
-In order to use OWASP Security Logging with Logback, add the following Maven dependency :
+In order to use OWASP Security Logging with Logback, add the following Maven dependency:
 
 ```xml
 <dependency>
