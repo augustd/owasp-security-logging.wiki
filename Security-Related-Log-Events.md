@@ -15,3 +15,7 @@ The following is a brief list of security related events that applications shoul
 * Any other sensitive operations
 
 What constitutes a sensitive operation will vary depending on the application. For example, a banking application should log account accesses and money transfers, while a file sharing application will need to log file uploads and downloads. 
+
+There are also data that explicitly should not be logged, like privacy sensitive data.
+
+See also : [https://www.owasp.org/index.php/Logging_Cheat_Sheet OWASP Logging Cheat Sheet]
