@@ -1,3 +1,4 @@
+## when to log 
 The following is a brief list of security related events that applications should log: 
 
 * All login attempts, successful or unsuccessful 
@@ -16,6 +17,24 @@ The following is a brief list of security related events that applications shoul
 
 What constitutes a sensitive operation will vary depending on the application. For example, a banking application should log account accesses and money transfers, while a file sharing application will need to log file uploads and downloads. 
 
+## what to log
+
+ * UTC time and date
+ * event description
+ * outcome of event (success or failure)
+ * user information or technical account info
+ *  
+
+## what not to log
+
 There are also data that explicitly should not be logged, like privacy sensitive data.
 
 See also : [https://www.owasp.org/index.php/Logging_Cheat_Sheet OWASP Logging Cheat Sheet]
+
+## CWE categories
+[https://cwe.mitre.org/data/definitions/778.html]
+[https://cwe.mitre.org/data/definitions/532.html]
+[https://cwe.mitre.org/data/definitions/779.html]
+[https://cwe.mitre.org/data/definitions/117.html]
+[https://cwe.mitre.org/data/definitions/534.html]
+[https://cwe.mitre.org/data/definitions/533.html]
