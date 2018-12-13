@@ -1,8 +1,12 @@
-A key function of any security logging library is to prevent attackers from [forging log entries](https://www.owasp.org/index.php/Log_Injection) by submitting input containing CRLF characters. 
+A key function of any security logging library is to prevent attackers from [forging log entries](https://www.owasp.org/index.php/Log_Injection) by submitting input containing CRLF characters. To defend against this, we recommend the following approaches for encoding any CRLF characters included in user input being logged:
 
-**Log4J:**
+**Log4j:**
 
-For Log4J, we recommend using the built-in `%encode` function with the CRLF encoding scheme in your PatternLayout: 
+Log4j does not support any type of CRLF encoding scheme. We recommend upgrading to Log4j2, which provides native encoding support as described next.
+
+**Log4j2:**
+
+For Log4j2, we recommend using the built-in `%encode` function with the CRLF encoding scheme in your PatternLayout: 
 
 ```
 <PatternLayout pattern="%d{HH:mm:ss.SSS} %marker [%t] %-5level %logger{36} - %encode{%msg}{CRLF}%n"/>
