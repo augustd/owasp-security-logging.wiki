@@ -6,6 +6,6 @@ In order to use OWASP Security Logging with Logback, add the following Maven dep
 <dependency>
   <groupId>org.owasp</groupId>
   <artifactId>security-logging-logback</artifactId>
-  <version>1.1.0</version>
+  <version>1.1.6</version>
 </dependency>
 ```
