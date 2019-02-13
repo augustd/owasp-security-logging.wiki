@@ -6,6 +6,6 @@ In order to use OWASP Security Logging with Log4j, add the following Maven depen
 <dependency>
   <groupId>org.owasp</groupId>
   <artifactId>security-logging-log4j</artifactId>
-  <version>1.1.0</version>
+  <version>1.1.6</version>
 </dependency>
 ```
