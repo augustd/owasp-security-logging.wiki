@@ -18,7 +18,7 @@ Logback does not have a built-in CRLF encoder, so the library provides the `CRLF
 
 ```
 <conversionRule conversionWord="crlf"
-                converterClass="org.owasp.security.logging.mask.CRLFConverter">
+                converterClass="org.owasp.security.logging.mask.CRLFConverter" />
 ```
 
 Then use the `%crlf` function in the PatternLayout: 
